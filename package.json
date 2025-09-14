@@ -14,13 +14,13 @@
     "vite": "^6.3.4"
   },
   "peerDependencies": {
-    "typescript": "^5.0.0"
+    "typescript": "^5.0.0",
+    "valtio": "^2.1.4"
   },
   "dependencies": {
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-error-boundary": "^6.0.0",
-    "uuid": "^11.1.0",
-    "valtio": "^2.1.4"
+    "uuid": "^11.1.0"
   }
 }

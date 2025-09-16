@@ -4,6 +4,8 @@ import { configuration } from "./common"
 
 type NodeViewProps = { node: Node }
 const View = ({ node }: NodeViewProps) => {
+    if (!node)
+        return null
     const View = useSnapshot(configuration)[node.type]?.View
     if (!View) {
         console.warn(`node ${node.type} view unavailable`)
@@ -14,6 +16,8 @@ const View = ({ node }: NodeViewProps) => {
 }
 type NodeEditProps = { node: Node }
 const Edit = ({ node }: NodeEditProps) => {
+    if (!node)
+        return null
     const Edit = useSnapshot(configuration)[node.type]?.Edit
     if (!Edit) {
         console.warn(`node ${node.type} edit unavailable`)

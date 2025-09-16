@@ -4,26 +4,8 @@ import type { Node } from "./core"
 import node from "./nodules"
 
 const data = proxy<Node>({
-    type: "list",
-    data: [
-        {
-            type: "text",
-            data: "hello world!!!"
-        },
-        {
-            type: "text",
-            data: "goodbye world..."
-        },
-        {
-            type: "list",
-            data: [
-                { type: "text", data: "one" },
-                { type: "text", data: "two" },
-                { type: "text", data: "six" },
-                { type: "text", data: "ten" },
-            ]
-        }
-    ]
+    type: "root",
+    data: null
 })
 
 export default () => {

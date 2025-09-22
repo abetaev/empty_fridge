@@ -1,5 +1,5 @@
 import { useSnapshot } from 'valtio'
-import type {Node, NodeElement, Nodule} from '../core'
+import type {Node, Nodule} from './types'
 
 type TextNode = Node<"text", string>
 type ViewProps = { node: TextNode }

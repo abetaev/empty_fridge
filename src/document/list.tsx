@@ -1,7 +1,7 @@
 import { useSnapshot } from "valtio"
-import type { Node } from "../core"
+import type { Node } from "./types"
 import node from "./node"
-import { configuration } from "./common"
+import Init from "./Init"
 
 type ListNode = Node<"list", Array<Node>>
 type Props = { node: ListNode }
@@ -38,14 +38,7 @@ const Edit = ({ node: listNode }: Props) => {
                 </li>
             ))}
             <li>
-                {
-                    Object.entries(configuration)
-                        .filter(([_, nodule]) => !!nodule.init)
-                        .map(([name, nodule]) => (
-                            // @ts-ignore
-                            <button key={name} onClick={() => listNode.data = [...listNode.data, nodule.init()]}>+{name}</button>
-                        ))
-                }
+                {<Init onCreate={node => listNode.data = [...listNode.data, node]}/>}
             </li>
         </ul>
     )
